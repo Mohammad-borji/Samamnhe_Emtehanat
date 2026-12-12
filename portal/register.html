@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام دانش‌آموز | مدرسه هوشمند</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <div class="auth-card register-card">
+
+            <div class="auth-top-bar">
+                <a href="login.html" class="back-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                    <span>بازگشت به صفحه ورود</span>
+                </a>
+            </div>
+
+            <div class="auth-header">
+                <div class="auth-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <h1>ثبت‌نام دانش‌آموز</h1>
+                <p>برای ساخت حساب کاربری، اطلاعات زیر را تکمیل کنید.</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">نام</label>
+                        <input id="firstName" type="text" placeholder="نام" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">نام خانوادگی</label>
+                        <input id="lastName" type="text" placeholder="نام خانوادگی" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">نام کاربری</label>
+                    <input
+                        id="username"
+                        type="text"
+                        minlength="3"
+                        maxlength="30"
+                        placeholder="mohammad123"
+                        dir="ltr"
+                        required
+                    >
+                    <small>۳ تا ۳۰ کاراکتر؛ فقط حروف انگلیسی، عدد و _ مجاز است.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">رمز عبور</label>
+                    <input
+                        id="password"
+                        type="password"
+                        inputmode="numeric"
+                        minlength="6"
+                        placeholder="حداقل ۶ رقم"
+                        dir="ltr"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="educationLevel">مقطع تحصیلی</label>
+                        <select id="educationLevel" required>
+                            <option value="">انتخاب مقطع</option>
+                            <option value="primary">ابتدایی</option>
+                            <option value="lower_secondary">متوسطه اول</option>
+                            <option value="upper_secondary">متوسطه دوم</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grade">پایه تحصیلی</label>
+                        <select id="grade" required disabled>
+                            <option value="">ابتدا مقطع را انتخاب کنید</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" id="studyFieldGroup" hidden>
+                    <label for="studyField">رشته تحصیلی</label>
+                    <select id="studyField">
+                        <option value="">انتخاب رشته (اختیاری)</option>
+                        <option value="math">ریاضی فیزیک</option>
+                        <option value="experimental">علوم تجربی</option>
+                        <option value="humanities">علوم انسانی</option>
+                        <option value="technical">فنی و حرفه‌ای</option>
+                        <option value="vocational">کاردانش</option>
+                        <option value="other">سایر</option>
+                    </select>
+                </div>
+
+                <p id="registerMessage" class="message" role="alert"></p>
+
+                <button type="submit" id="registerButton" class="btn-primary">
+                    ایجاد حساب کاربری
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <p>قبلاً ثبت‌نام کرده‌اید؟</p>
+                <a href="login.html">ورود به حساب</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="register.js"></script>
+</body>
+</html>

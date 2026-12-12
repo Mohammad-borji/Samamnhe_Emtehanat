@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل معلم | مدرسه هوشمند</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-header">
+            <div class="brand-row">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>مدرسه هوشمند</h2>
+                    <p>پنل مدیریت معلم</p>
+                </div>
+            </div>
+            <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="بستن منو">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-section="overview">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>داشبورد</span>
+            </button>
+
+            <button class="nav-item" data-section="classes">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>کلاس‌های من</span>
+            </button>
+
+            <button class="nav-item" data-section="subjects">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                <span>درس‌ها</span>
+            </button>
+
+            <button class="nav-item" data-section="requests">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+                <span>درخواست‌های عضویت</span>
+            </button>
+
+            <button class="nav-item" data-section="exams">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>آزمون‌ها</span>
+            </button>
+
+            <button class="nav-item" data-section="results">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span>نتایج و تصحیح</span>
+            </button>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>خروج از حساب</span>
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-right">
+                <button type="button" id="openSidebarBtn" class="menu-toggle mobile-only" aria-label="باز کردن منو">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div>
+                    <h1 id="pageTitle">داشبورد</h1>
+                    <p>به پنل مدیریت معلم خوش آمدید.</p>
+                </div>
+            </div>
+
+            <div class="teacher-info">
+                <span class="teacher-dot"></span>
+                <span id="teacherName">در حال بارگذاری...</span>
+            </div>
+        </header>
+
+        <!-- Overview -->
+        <section class="content-section active" id="overview">
+            <h2>نمای کلی</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>کلاس‌های من</span>
+                    <strong id="classCount">۰</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>دانش‌آموزان</span>
+                    <strong id="studentCount">۰</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>آزمون‌ها</span>
+                    <strong id="examCount">۰</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>آزمون‌های در انتظار تصحیح</span>
+                    <strong id="pendingCount">۰</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classes -->
+        <section class="content-section" id="classes">
+            <div class="section-header">
+                <h2>کلاس‌های من</h2>
+                <button id="createClassButton" type="button" class="btn-primary">
+                    + ایجاد کلاس جدید
+                </button>
+            </div>
+
+            <form id="createClassForm" class="class-form" hidden>
+                <h3>ایجاد کلاس جدید</h3>
+
+                <div class="form-group">
+                    <label for="classTitle">عنوان کلاس</label>
+                    <input
+                        type="text"
+                        id="classTitle"
+                        maxlength="100"
+                        placeholder="مثلاً کلاس ریاضی پایه دهم"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="classDescription">توضیحات کلاس</label>
+                    <textarea
+                        id="classDescription"
+                        maxlength="1000"
+                        rows="3"
+                        placeholder="توضیحات اختیاری درباره کلاس..."
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveClassButton" class="btn-primary">ذخیره کلاس</button>
+                    <button type="button" id="cancelClassButton" class="btn-secondary">انصراف</button>
+                </div>
+            </form>
+
+            <div id="classesContainer">
+                <p class="empty-message">در حال دریافت کلاس‌ها...</p>
+            </div>
+        </section>
+
+        <!-- Subjects -->
+        <section class="content-section" id="subjects">
+            <div class="section-header">
+                <h2>درس‌های من</h2>
+                <button id="createSubjectButton" type="button" class="btn-primary">
+                    + ایجاد درس جدید
+                </button>
+            </div>
+
+            <form id="createSubjectForm" class="class-form" hidden>
+                <h3>ایجاد درس جدید</h3>
+
+                <div class="form-group">
+                    <label for="subjectTitle">عنوان درس</label>
+                    <input
+                        type="text"
+                        id="subjectTitle"
+                        maxlength="100"
+                        placeholder="مثلاً پایگاه داده"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subjectDescription">توضیحات درس</label>
+                    <textarea
+                        id="subjectDescription"
+                        maxlength="1000"
+                        rows="3"
+                        placeholder="توضیحات اختیاری درباره درس..."
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveSubjectButton" class="btn-primary">ذخیره درس</button>
+                    <button type="button" id="cancelSubjectButton" class="btn-secondary">انصراف</button>
+                </div>
+            </form>
+
+            <div id="subjectsContainer">
+                <p class="empty-message">در حال دریافت درس‌ها...</p>
+            </div>
+        </section>
+
+        <!-- Enrollment Requests -->
+        <section class="content-section" id="requests">
+            <div class="section-header">
+                <h2>درخواست‌های عضویت</h2>
+                <button type="button" id="refreshRequestsButton" class="btn-secondary">
+                    بروزرسانی
+                </button>
+            </div>
+
+            <div id="requestsContainer">
+                <p class="empty-message">در حال دریافت درخواست‌ها...</p>
+            </div>
+        </section>
+
+        <!-- Exams -->
+        <section class="content-section" id="exams">
+
+            <!-- Exams List View -->
+            <div id="examsListView">
+                <div class="section-header">
+                    <h2>مدیریت آزمون‌ها</h2>
+                    <button type="button" id="createExamButton" class="btn-primary">
+                        + ایجاد آزمون جدید
+                    </button>
+                </div>
+
+                <!-- Create Exam Form -->
+                <div id="createExamFormContainer" hidden>
+                    <div class="form-card">
+                        <h3>اطلاعات آزمون جدید</h3>
+
+                        <form id="createExamForm">
+                            <div class="form-group">
+                                <label for="examTitle">عنوان آزمون</label>
+                                <input
+                                    type="text"
+                                    id="examTitle"
+                                    maxlength="150"
+                                    placeholder="مثلاً آزمون فصل اول پایگاه داده"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="examClass">انتخاب کلاس</label>
+                                    <select id="examClass" required>
+                                        <option value="">انتخاب کلاس</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="examSubject">انتخاب درس</label>
+                                    <select id="examSubject" required>
+                                        <option value="">انتخاب درس</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="examStartTime">تاریخ و ساعت شروع</label>
+                                    <input type="datetime-local" id="examStartTime" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="examEndTime">تاریخ و ساعت پایان</label>
+                                    <input type="datetime-local" id="examEndTime" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="examDuration">مدت آزمون (دقیقه)</label>
+                                <input
+                                    type="number"
+                                    id="examDuration"
+                                    min="1"
+                                    max="1440"
+                                    value="30"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="saveExamButton" class="btn-primary">ثبت آزمون</button>
+                                <button type="button" id="cancelExamButton" class="btn-secondary">انصراف</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Exams List -->
+                <div id="examsContainer">
+                    <p class="empty-message">در حال دریافت آزمون‌ها...</p>
+                </div>
+            </div>
+
+            <!-- Exam Questions Management -->
+            <div id="examQuestionsView" hidden>
+                <div class="section-header">
+                    <div class="header-with-back">
+                        <button type="button" id="backToExamsButton" class="btn-secondary">
+                            → بازگشت به آزمون‌ها
+                        </button>
+                        <h2 id="selectedExamTitle">مدیریت سؤالات آزمون</h2>
+                    </div>
+
+                    <button type="button" id="createQuestionButton" class="btn-primary">
+                        + افزودن سؤال جدید
+                    </button>
+                </div>
+
+                <!-- Create Question Form -->
+                <div id="createQuestionFormContainer" hidden>
+                    <div class="form-card">
+                        <h3>ایجاد سؤال جدید</h3>
+
+                        <form id="createQuestionForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="questionType">نوع سؤال</label>
+                                    <select id="questionType" required>
+                                        <option value="essay">تشریحی</option>
+                                        <option value="multiple_choice">چهارگزینه‌ای</option>
+                                        <option value="true_false">درست یا نادرست</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="questionScore">نمره سؤال</label>
+                                    <input
+                                        type="number"
+                                        id="questionScore"
+                                        min="0.25"
+                                        max="1000"
+                                        step="0.25"
+                                        value="1"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="questionText">متن سؤال</label>
+                                <textarea
+                                    id="questionText"
+                                    rows="4"
+                                    maxlength="5000"
+                                    placeholder="متن سؤال را وارد کنید..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <!-- Options Section -->
+                            <div id="questionOptionsSection" class="options-box" hidden>
+                                <div class="section-header">
+                                    <h3>گزینه‌های سؤال</h3>
+                                    <button type="button" id="addQuestionOptionButton" class="btn-secondary">
+                                        + افزودن گزینه
+                                    </button>
+                                </div>
+
+                                <p class="options-hint">
+                                    گزینه‌ها را وارد کنید و پاسخ صحیح را مشخص کنید.
+                                </p>
+
+                                <div id="questionOptionsContainer"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="referenceAnswer">پاسخ مرجع (اختیاری)</label>
+                                    <textarea
+                                        id="referenceAnswer"
+                                        rows="3"
+                                        maxlength="5000"
+                                        placeholder="پاسخ پیشنهادی سؤال..."
+                                    ></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="gradingCriteria">معیار تصحیح (اختیاری)</label>
+                                    <textarea
+                                        id="gradingCriteria"
+                                        rows="3"
+                                        maxlength="5000"
+                                        placeholder="نکات مهم برای ارزیابی پاسخ..."
+                                    ></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="saveQuestionButton" class="btn-primary">ذخیره سؤال</button>
+                                <button type="button" id="cancelQuestionButton" class="btn-secondary">انصراف</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Questions List -->
+                <div id="questionsContainer">
+                    <p class="empty-message">در حال دریافت سؤالات...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Results -->
+        <section class="content-section" id="results">
+            <h2>نتایج و تصحیح آزمون‌ها</h2>
+
+            <div class="results-toolbar">
+                <div class="form-group">
+                    <label for="resultsExamSelect">انتخاب آزمون</label>
+                    <select id="resultsExamSelect">
+                        <option value="">ابتدا آزمون را انتخاب کنید</option>
+                    </select>
+                </div>
+
+                <button type="button" id="loadExamResultsButton" class="btn-primary">
+                    نمایش نتایج
+                </button>
+            </div>
+
+            <div id="resultsStatistics"></div>
+
+            <div id="resultsContainer">
+                <p class="empty-message">برای مشاهده نتایج، یک آزمون انتخاب کنید.</p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Mobile Drawer Controller -->
+<script>
+    (function () {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const openBtn = document.getElementById('openSidebarBtn');
+        const closeBtn = document.getElementById('closeSidebarBtn');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        openBtn?.addEventListener('click', openSidebar);
+        closeBtn?.addEventListener('click', closeSidebar);
+        overlay?.addEventListener('click', closeSidebar);
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (window.innerWidth <= 960) closeSidebar();
+            });
+        });
+    })();
+</script>
+
+<script type="module" src="dashboard.js"></script>
+
+</body>
+</html>

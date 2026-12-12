@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد مدیر کل</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>مدیریت مدرسه</h2>
+                <span>پنل مدیر کل</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="overview">
+                    <span>🏠</span>
+                    نمای کلی
+                </button>
+
+                <button class="nav-item" data-section="teachers">
+                    <span>👨‍🏫</span>
+                    مدیریت معلمان
+                </button>
+
+                <button class="nav-item" data-section="students">
+                    <span>🎓</span>
+                    مدیریت دانش‌آموزان
+                </button>
+
+                <button class="nav-item" data-section="users">
+                    <span>👥</span>
+                    مدیریت کاربران
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutButton" class="logout-button">
+                    🚪 خروج از حساب
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">نمای کلی</h1>
+                    <p>به پنل مدیریت مدرسه خوش آمدید.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">م</div>
+                    <div>
+                        <strong>مدیر کل</strong>
+                        <small>Super Admin</small>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- Overview -->
+            <section id="overviewSection" class="content-section">
+
+                <div class="section-heading">
+                    <h2>وضعیت کلی سامانه</h2>
+                    <p>آمار کاربران سامانه در این بخش نمایش داده می‌شود.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍🏫</div>
+                        <div>
+                            <span>تعداد معلمان</span>
+                            <h3 id="teacherCount">-</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🎓</div>
+                        <div>
+                            <span>تعداد دانش‌آموزان</span>
+                            <h3 id="studentCount">-</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div>
+                            <span>کاربران فعال</span>
+                            <h3 id="activeCount">-</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⛔</div>
+                        <div>
+                            <span>کاربران غیرفعال</span>
+                            <h3 id="inactiveCount">-</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Teachers -->
+            <section id="teachersSection" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <h2>مدیریت معلمان</h2>
+                    <p>ایجاد حساب و مدیریت حساب معلمان.</p>
+                </div>
+
+                <div class="toolbar">
+                    <input
+                        type="search"
+                        id="teacherSearch"
+                        placeholder="جست‌وجوی معلم..."
+                    >
+
+                    <button id="showCreateTeacherButton" class="primary-button">
+                        + ایجاد حساب معلم
+                    </button>
+                </div>
+
+                <div id="createTeacherBox" class="form-card" hidden>
+
+                    <h3>ایجاد حساب معلم</h3>
+
+                    <form id="createTeacherForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="teacherFirstName">نام</label>
+                                <input id="teacherFirstName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="teacherLastName">نام خانوادگی</label>
+                                <input id="teacherLastName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="teacherUsername">نام کاربری</label>
+                                <input id="teacherUsername" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="teacherPassword">رمز عبور</label>
+                                <input
+                                    id="teacherPassword"
+                                    type="password"
+                                    minlength="6"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="teacherPhone">شماره تماس (اختیاری)</label>
+                                <input id="teacherPhone" type="tel">
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-button">
+                                ایجاد حساب
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelCreateTeacherButton"
+                                class="secondary-button"
+                            >
+                                انصراف
+                            </button>
+                        </div>
+
+                        <p id="createTeacherMessage"></p>
+
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>فهرست معلمان</h3>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>نام و نام خانوادگی</th>
+                                    <th>نام کاربری</th>
+                                    <th>کد معلم</th>
+                                    <th>وضعیت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="teachersTableBody">
+                                <tr>
+                                    <td colspan="5">در انتظار دریافت اطلاعات...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Students -->
+            <section id="studentsSection" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <h2>مدیریت دانش‌آموزان</h2>
+                    <p>مشاهده و جست‌وجوی دانش‌آموزان ثبت‌نام‌شده.</p>
+                </div>
+
+                <div class="toolbar">
+                    <input
+                        type="search"
+                        id="studentSearch"
+                        placeholder="جست‌وجوی دانش‌آموز..."
+                    >
+                </div>
+
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>فهرست دانش‌آموزان</h3>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>نام و نام خانوادگی</th>
+                                    <th>نام کاربری</th>
+                                    <th>مقطع</th>
+                                    <th>پایه</th>
+                                    <th>وضعیت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentsTableBody">
+                                <tr>
+                                    <td colspan="6">در انتظار دریافت اطلاعات...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- All Users -->
+            <section id="usersSection" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <h2>مدیریت کاربران</h2>
+                    <p>مشاهده تمام حساب‌های کاربری سامانه.</p>
+                </div>
+
+                <div class="toolbar">
+                    <input
+                        type="search"
+                        id="userSearch"
+                        placeholder="جست‌وجوی کاربر..."
+                    >
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>نام و نام خانوادگی</th>
+                                    <th>نام کاربری</th>
+                                    <th>نقش</th>
+                                    <th>وضعیت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="5">در انتظار دریافت اطلاعات...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
